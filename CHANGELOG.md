@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-01
+
+### Fixed
+
+- The Linux program needed glibc 2.43, so it started only on the newest distributions: it was
+  built on GitHub's newest Ubuntu. It's now built on an older Linux (glibc 2.28), so it starts on
+  Ubuntu 20.04, Debian 10, RHEL 8 and later.
+
 ## [0.1.0] - 2026-11-08
 
 The first release of Topology, which shows the task graph that Thryve exports in graph mode.
@@ -39,4 +47,5 @@ The first release of Topology, which shows the task graph that Thryve exports in
   attached to each GitHub release.
 - CI: formatting, lints and tests on Windows, Linux and macOS.
 
+[0.1.1]: https://github.com/thryveframework/thryve-topology/releases/tag/v0.1.1
 [0.1.0]: https://github.com/thryveframework/thryve-topology/releases/tag/v0.1.0

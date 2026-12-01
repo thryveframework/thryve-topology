@@ -34,6 +34,8 @@ Grab the archive for your platform from the [latest release](https://github.com/
 | macOS (Intel) | `thryve-topology-<version>-macos-x86_64.tar.gz` |
 | macOS (Apple Silicon) | `thryve-topology-<version>-macos-aarch64.tar.gz` |
 
+The Linux program needs glibc 2.28 or newer: Ubuntu 20.04, Debian 10, RHEL 8 and later (0.1.0's needed 2.43).
+
 Unpack it, and put `Topology` (`Topology.exe` on Windows) next to your Thryve program's executable. That's where Thryve looks for it: never in the root folder, since whoever can write to the root folder could put a program of their own there.
 
 On Windows, the first start may show "Windows protected your PC", because `Topology.exe` isn't code-signed: choose **More info** → **Run anyway**.
