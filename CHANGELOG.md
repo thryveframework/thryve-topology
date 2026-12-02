@@ -10,8 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The Linux program needed glibc 2.43, so it started only on the newest distributions: it was
-  built on GitHub's newest Ubuntu. It's now built on an older Linux (glibc 2.28), so it starts on
-  Ubuntu 20.04, Debian 10, RHEL 8 and later.
+  built on GitHub's newest Ubuntu. It's now built against glibc 2.28, so it needs 2.28 or newer,
+  which Ubuntu 20.04, Debian 10, RHEL 8 and later have. It was tried on AlmaLinux 8.
+- On Linux and macOS, the "→" between two task names (in the busiest edges, an edge's details and
+  hover text, and the legend) and the "←" of "← Overview" were boxes: egui's text font has no
+  arrows, and Segoe UI is loaded only on Windows. They now come from egui's monospace font.
 
 ## [0.1.0] - 2026-11-08
 

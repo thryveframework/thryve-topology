@@ -200,8 +200,9 @@ pub fn apply(ctx: &egui::Context, palette: &Palette) {
 }
 
 /// Uses the system's own fonts where they're found (Segoe UI and Cascadia Mono or Consolas on
-/// Windows), keeping egui's fonts after them for any missing character. Elsewhere, egui's fonts
-/// are used as they are.
+/// Windows), keeping egui's fonts after them for any missing character; elsewhere, egui's fonts.
+/// The text fonts end with egui's monospace font, Hack, for the arrows (→ and ←) that egui's text
+/// font lacks.
 pub fn install_fonts(ctx: &egui::Context) {
     let mut fonts = FontDefinitions::default();
     let fonts_dir = std::path::Path::new(r"C:\Windows\Fonts");
@@ -220,10 +221,18 @@ pub fn install_fonts(ctx: &egui::Context) {
     let has_sans = load("system-sans", &["segoeui.ttf"]);
     let has_semibold = load("system-semibold", &["seguisb.ttf", "segoeuib.ttf"]);
     let has_mono = load("system-mono", &["CascadiaMono.ttf", "consola.ttf"]);
+    // egui's monospace font, built in. egui stops with a panic on a font name it has no font for,
+    // so it's added only if it's there.
+    let has_hack = fonts.font_data.contains_key("Hack");
 
     let proportional = fonts.families.entry(FontFamily::Proportional).or_default();
     if has_sans {
         proportional.insert(0, "system-sans".to_string());
+    }
+    // Last of all, for the arrows: without Segoe UI, the "→" between two task names and the "←"
+    // of "← Overview" would be boxes.
+    if has_hack {
+        proportional.push("Hack".to_string());
     }
     let proportional = proportional.clone();
 
@@ -244,4 +253,31 @@ pub fn install_fonts(ctx: &egui::Context) {
     fonts.families.insert(semibold(), semibold_list);
 
     ctx.set_fonts(fonts);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_font_family_has_the_characters_the_window_writes() {
+        // The characters beyond ASCII that the window draws: the arrows between two task names
+        // and on the Overview button, the counts' "×", the zoom note's "·" and "…" for names cut
+        // short. Segoe UI has them all; without it (on Linux and macOS), egui's text font has no
+        // arrows.
+        let written = "→←×·…";
+        let ctx = egui::Context::default();
+        install_fonts(&ctx);
+        // Fonts take effect when the next frame starts.
+        let _ = ctx.run_ui(egui::RawInput::default(), |_| {});
+
+        for family in [FontFamily::Proportional, semibold(), FontFamily::Monospace] {
+            let font = FontId::new(14.0, family.clone());
+            let missing: String = written
+                .chars()
+                .filter(|&c| !ctx.fonts_mut(|fonts| fonts.has_glyph(&font, c)))
+                .collect();
+            assert!(missing.is_empty(), "{family:?} has no glyph for {missing}");
+        }
+    }
 }
